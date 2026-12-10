@@ -277,11 +277,11 @@
 <div class="progress-bar-wrap">
   <div class="progress-label">
     <span>决策完成进度</span>
-    <span id="progress-count">0 / 2</span>
+    <span id="progress-count">0 / 1</span>
   </div>
   <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
   <div class="decisions-status">
-    <span class="decision-pill" id="pill-hobbiton" onclick="scrollTo('decision-hobbiton')">🎬 霍比特人村</span>
+    <span class="decision-pill done" id="pill-hobbiton" onclick="scrollTo('day-auckland-2')">✅ 12/20：Hean 一家去霍比特人村（已确认）</span>
     <span class="decision-pill" id="pill-wanaka" onclick="scrollTo('decision-wanaka')">🚗 瓦纳卡路线</span>
     <span class="decision-pill done" id="pill-postgroup">✅ 散伙后：奥克兰（已确认）</span>
   </div>
@@ -364,13 +364,13 @@
     </div>
   </div>
 
-  <!-- 12月20日：奥克兰全天 — 霍比特人村决策 -->
+  <!-- 12月20日：奥克兰 — 分两组（霍比特人村 / 市区） -->
   <div class="day-card open" id="day-auckland-2">
     <div class="day-header" onclick="toggleDay(this)">
       <span class="day-badge">12月20日</span>
       <div>
-        <div class="day-title">奥克兰 — 全天自由活动</div>
-        <div class="day-subtitle">明天就与大家汇合，今天好好利用！</div>
+        <div class="day-title">奥克兰 — 分两组：霍比特人村 / 市区游览</div>
+        <div class="day-subtitle">Hean 一家三口去霍比特人村，其他人游奥克兰市区 · 晚上全体早睡</div>
       </div>
       <span class="day-chevron">▼</span>
     </div>
@@ -380,52 +380,34 @@
       </ul>
       <div class="friend-line" data-iso="2026-12-20"></div>
 
-      <!-- 决策1：霍比特人村 -->
-      <div class="decision-block" id="decision-hobbiton">
-        <div class="decision-title">🟡 第1项决策（共2项）— 要去霍比特人村吗？</div>
-        <p style="font-size:0.85rem; margin-bottom:10px; color:#92400e;">霍比特人村（夏尔）位于马塔马塔，距奥克兰约2小时车程。这个空闲日要不要去？全程需要一整天（开车+2小时参观）。这是群里WhatsApp投票的第一名（5票）！</p>
-        <div class="decision-options">
-          <button class="option-btn" onclick="event.stopPropagation(); decide('hobbiton','yes', this)">
-            <span class="opt-label">✅ 去！参观霍比特人村</span>
-            <span class="opt-desc">全天出行。约早上7点出发，傍晚6点前返回。</span>
-          </button>
-          <button class="option-btn" onclick="event.stopPropagation(); decide('hobbiton','no', this)">
-            <span class="opt-label">⏭️ 跳过，游览奥克兰市区</span>
-            <span class="opt-desc">参观天空塔、维多利亚港湾、怀赫克岛渡轮等。</span>
-          </button>
-        </div>
-
-        <div class="variant-content" id="hobbiton-yes">
-          <ul class="timeline" style="margin-top:10px;">
-            <li><span class="time">早上7:00</span><span class="act"><strong>从奥克兰出发</strong><span class="note">经SH1/SH29开车约2小时至马塔马塔。</span></span></li>
-            <li><span class="time">9:15</span><span class="act"><strong>抵达霍比特人电影场景地</strong></span></li>
-            <li><span class="time">9:30</span><span class="act"><strong>霍比特人村导览参观</strong><span class="note">2小时徒步导览游览夏尔场景，最后在绿龙酒馆享用一杯免费饮品。需提前预约，网址 hobbitontours.com。成人票约NZD $49，儿童（4岁）约$25。</span></span></li>
-            <li><span class="time">12:30</span><span class="act"><strong>在马塔马塔用午餐</strong></span></li>
-            <li><span class="time">下午2:00</span><span class="act"><strong>驾车返回奥克兰</strong></span></li>
-            <li><span class="time">约4:00</span><span class="act"><strong>回到奥克兰 — 休息、收拾行李</strong></span></li>
-            <li><span class="time">晚上7:00</span><span class="act"><strong>早点吃晚饭，早点休息 🛏️</strong><span class="note">明天需要约早上9点到机场，搭乘JQ231（上午11:40起飞）。</span></span></li>
-          </ul>
-          <div class="info-row">
-            <span class="info-pill book">🔴 需提前预订霍比特人村 — hobbitontours.com</span>
-            <span class="info-pill">🚗 往返约4小时车程</span>
-            <span class="info-pill">👦 适合儿童（4岁参观没问题）</span>
-          </div>
-        </div>
-
-        <div class="variant-content" id="hobbiton-no">
-          <ul class="timeline" style="margin-top:10px;">
-            <li><span class="time">上午</span><span class="act"><strong>睡懒觉，悠闲吃早餐</strong></span></li>
-            <li><span class="time">10:00</span><span class="act"><strong>天空塔</strong><span class="note">奥克兰标志性328米高塔。登顶观景台俯瞰全城，江愷恒会喜欢。</span></span></li>
-            <li><span class="time">12:00</span><span class="act"><strong>维多利亚港湾午餐</strong><span class="note">海滨餐厅、咖啡馆、游艇码头美景。</span></span></li>
-            <li><span class="time">下午2:00</span><span class="act"><strong>奥克兰域公园 / 战争纪念博物馆</strong><span class="note">美丽公园，平坦易走，博物馆儿童免费入场。</span></span></li>
-            <li><span class="time">下午5:00</span><span class="act"><strong>返回酒店，整理行李</strong></span></li>
-            <li><span class="time">晚上7:00</span><span class="act"><strong>早点吃晚饭，早点休息 🛏️</strong><span class="note">明天需要约早上9点到机场，搭乘JQ231（上午11:40起飞）。</span></span></li>
-          </ul>
-          <div class="info-row">
-            <span class="info-pill green">✅ 轻松的一天 — 为后续团队行程养精蓄锐</span>
-          </div>
-        </div>
+      <!-- 12月20日分两组（12月10日 Kung Shin Hean 确认：只有 Hean 一家三口去霍比特人村） -->
+      <div style="font-size:0.85rem;font-weight:700;margin-top:6px;">🎬 Hean 一家三口：霍比特人村一日游</div>
+      <ul class="timeline" style="margin-top:6px;">
+        <li><span class="time">早上7:00</span><span class="act"><strong>从奥克兰出发</strong><span class="note">经SH1/SH29开车约2小时至马塔马塔。</span></span></li>
+        <li><span class="time">9:15</span><span class="act"><strong>抵达霍比特人电影场景地</strong></span></li>
+        <li><span class="time">9:30</span><span class="act"><strong>霍比特人村导览参观</strong><span class="note">2小时徒步导览游览夏尔场景，最后在绿龙酒馆享用一杯免费饮品。hobbitontours.com。</span></span></li>
+        <li><span class="time">12:30</span><span class="act"><strong>在马塔马塔用午餐</strong></span></li>
+        <li><span class="time">下午2:00</span><span class="act"><strong>驾车返回奥克兰</strong></span></li>
+        <li><span class="time">约4:00</span><span class="act"><strong>回到奥克兰 — 休息、收拾行李</strong></span></li>
+      </ul>
+      <div class="info-row">
+        <span class="info-pill">💰 只有 Kung Shin Hean 夫妻和孩子去（12月10日 Kung Shin Hean 确认）· 12月6日 Kung Shin Zhou 账单：Hobbiton + Waitomo NZ$1,245.50 为 Hean 一家私人费用，不计入共同费用（Waitomo 日期待补）</span>
+        <span class="info-pill">🚗 往返约4小时车程</span>
       </div>
+
+      <div style="font-size:0.85rem;font-weight:700;margin-top:14px;">🏙️ 其他人：奥克兰市区游览</div>
+      <ul class="timeline" style="margin-top:6px;">
+        <li><span class="time">上午</span><span class="act"><strong>睡懒觉，悠闲吃早餐</strong></span></li>
+        <li><span class="time">10:00</span><span class="act"><strong>天空塔</strong><span class="note">奥克兰标志性328米高塔，登顶观景台俯瞰全城。</span></span></li>
+        <li><span class="time">12:00</span><span class="act"><strong>维多利亚港湾午餐</strong><span class="note">海滨餐厅、咖啡馆、游艇码头美景。</span></span></li>
+        <li><span class="time">下午2:00</span><span class="act"><strong>奥克兰域公园 / 战争纪念博物馆</strong><span class="note">美丽公园，平坦易走。</span></span></li>
+        <li><span class="time">下午5:00</span><span class="act"><strong>返回住宿，整理行李</strong></span></li>
+      </ul>
+
+      <div style="font-size:0.85rem;font-weight:700;margin-top:14px;">🍽️ 全体</div>
+      <ul class="timeline" style="margin-top:6px;">
+        <li><span class="time">晚上7:00</span><span class="act"><strong>早点吃晚饭，早点休息 🛏️</strong><span class="note">明天需要约早上9点到机场，搭乘JQ231（上午11:40起飞）。</span></span></li>
+      </ul>
     </div>
   </div>
 
@@ -624,7 +606,7 @@
 
       <!-- 决策2：瓦纳卡路线 -->
       <div class="decision-block" id="decision-wanaka">
-        <div class="decision-title">🟡 第2项决策（共2项）— 走哪条路去皇后镇？</div>
+        <div class="decision-title">🟡 待决策（共1项）— 走哪条路去皇后镇？</div>
         <p style="font-size:0.85rem; margin-bottom:10px; color:#92400e;">瓦纳卡到皇后镇有两条路，选哪条？</p>
         <div class="decision-options">
           <button class="option-btn" onclick="event.stopPropagation(); decide('wanaka','crown', this)">
@@ -894,7 +876,7 @@
 
 <!-- 底部固定按钮 -->
 <div class="finalize-section">
-  <div class="finalize-note" id="finalize-note">还剩 2 项决策未完成。</div>
+  <div class="finalize-note" id="finalize-note">还剩 1 项决策未完成。</div>
   <button class="finalize-btn" id="finalize-btn" onclick="openPrintModal()" disabled>
     🏁 生成最终行程
   </button>
@@ -971,23 +953,20 @@ function getItineraryDays() {
       ['下午', '轻松游览 — 维多利亚港湾 / 天空塔'],
       ['晚上', '就近用晚餐'],
     ]},
-    { date: '12月20日', title: decisions.hobbiton === 'yes' ? '奥克兰 — 霍比特人村一日游' : '奥克兰 — 市区游览', items: decisions.hobbiton === 'yes' ? [
+    { date: '12月20日', title: '奥克兰 — 分两组：霍比特人村 / 市区游览', items: [
       ['上午', '📍 建议：从奥克兰住宿出发 — 地点待确认（住宿名称待补）'],
-      ['早上7:00', '从奥克兰出发→马塔马塔（约2小时）'],
-      ['9:15', '抵达霍比特人电影场景地'],
-      ['9:30', '霍比特人村导览（2小时）— hobbitontours.com（需提前预订）'],
-      ['12:30', '在马塔马塔用午餐'],
-      ['下午2:00', '驾车返回奥克兰'],
-      ['约4:00', '回到奥克兰，休息、整理行李'],
-      ['晚上7:00', '早点吃晚饭，早点休息（明天搭 JQ231 11:40 起飞）'],
-    ] : [
-      ['上午', '📍 建议：从奥克兰住宿出发 — 地点待确认（住宿名称待补）'],
-      ['上午', '睡懒觉，悠闲吃早餐'],
-      ['10:00', '天空塔'],
-      ['12:00', '维多利亚港湾午餐'],
-      ['下午2:00', '奥克兰域公园 / 战争纪念博物馆'],
-      ['下午5:00', '返回酒店，整理行李'],
-      ['晚上7:00', '早点吃晚饭，早点休息（明天搭 JQ231 11:40 起飞）'],
+      ['', '🎬 Hean 一家三口：霍比特人村一日游（12月10日 Kung Shin Hean 确认只有他们去）'],
+      ['早上7:00', '【Hean 一家】从奥克兰出发→马塔马塔（约2小时）'],
+      ['9:30', '【Hean 一家】霍比特人村导览（2小时）— hobbitontours.com'],
+      ['12:30', '【Hean 一家】在马塔马塔用午餐'],
+      ['下午2:00', '【Hean 一家】驾车返回奥克兰，约4:00到'],
+      ['', '💰 12月6日 Kung Shin Zhou 账单：Hobbiton + Waitomo NZ$1,245.50 为 Hean 一家私人费用，不计入共同费用（Waitomo 日期待补）'],
+      ['', '🏙️ 其他人：奥克兰市区游览'],
+      ['10:00', '【其他人】天空塔'],
+      ['12:00', '【其他人】维多利亚港湾午餐'],
+      ['下午2:00', '【其他人】奥克兰域公园 / 战争纪念博物馆'],
+      ['下午5:00', '【其他人】返回住宿，整理行李'],
+      ['晚上7:00', '全体：早点吃晚饭，早点休息（明天搭 JQ231 11:40 起飞）'],
     ]},
     { date: '12月21日（第1天）', title: '奥克兰→基督城 · 全体汇合', items: [
       ['13:05', '📍 全体汇合：基督城机场 CHC 到达厅', { booked: true, place: 'Christchurch Airport', end: '14:30' }],
@@ -1190,16 +1169,11 @@ function whereAt(days, isoDate, minutes) {
 </script>
 <script>
 const decisions = {
-  hobbiton: null,
   wanaka: null,
   postgroup: 'auckland'  // 已确认 — 已购买机票 JQ298（12月31日 17:30 皇后镇→奥克兰）
 };
 
 const decisionLabels = {
-  hobbiton: {
-    yes: '🎬 霍比特人村：去！— 12月20日从奥克兰出发全天游',
-    no: '🏙️ 霍比特人村：跳过 — 改游奥克兰市区'
-  },
   wanaka: {
     crown: '🏔️ 瓦纳卡→皇后镇：走皇冠山脉路',
     cromwell: '🛣️ 瓦纳卡→皇后镇：走SH6省道经克伦威尔',
@@ -1239,10 +1213,6 @@ function decidePostgroup(value, btn) {
 }
 
 function showVariants(key, value) {
-  if (key === 'hobbiton') {
-    document.getElementById('hobbiton-yes').classList.toggle('active', value === 'yes');
-    document.getElementById('hobbiton-no').classList.toggle('active', value === 'no');
-  }
   if (key === 'wanaka') {
     ['wanaka-crown','wanaka-cromwell','wanaka-mix'].forEach(id => {
       document.getElementById(id).classList.remove('active');
@@ -1252,24 +1222,24 @@ function showVariants(key, value) {
 }
 
 function updateProgress() {
-  const openKeys = ['hobbiton', 'wanaka'];
+  const openKeys = ['wanaka'];
   const openDone = openKeys.filter(k => decisions[k] !== null).length;
-  const pct = (openDone / 2) * 100;
+  const pct = (openDone / openKeys.length) * 100;
   document.getElementById('progress-fill').style.width = pct + '%';
-  document.getElementById('progress-count').textContent = openDone + ' / 2';
-  ['hobbiton','wanaka'].forEach(key => {
+  document.getElementById('progress-count').textContent = openDone + ' / ' + openKeys.length;
+  openKeys.forEach(key => {
     const pill = document.getElementById('pill-' + key);
     if (decisions[key]) pill.classList.add('done');
     else pill.classList.remove('done');
   });
   const btn = document.getElementById('finalize-btn');
   const note = document.getElementById('finalize-note');
-  if (openDone === 2) {
+  if (openDone === openKeys.length) {
     btn.disabled = false;
     note.textContent = '🎉 全部决策完成！立即生成最终行程。';
   } else {
     btn.disabled = true;
-    const remaining = 2 - openDone;
+    const remaining = openKeys.length - openDone;
     note.textContent = '还剩 ' + remaining + ' 项决策未完成。';
   }
 }
@@ -1325,18 +1295,22 @@ function scrollTo(id) {
 }
 
 function openPrintModal() {
-  const openKeys = ['hobbiton', 'wanaka'];
+  const openKeys = ['wanaka'];
   if (openKeys.some(k => decisions[k] === null)) return;
   document.getElementById('print-date').textContent = new Date().toLocaleDateString('zh-CN', { year:'numeric', month:'long', day:'numeric' });
   const decList = document.getElementById('print-dec-list');
   decList.innerHTML = '';
-  const keyNames = { hobbiton:'霍比特人村', wanaka:'瓦纳卡路线' };
+  const keyNames = { wanaka:'瓦纳卡路线' };
   openKeys.forEach(key => {
     const div = document.createElement('div');
     div.className = 'dec-item';
     div.innerHTML = '<strong>' + keyNames[key] + '：</strong>' + decisionLabels[key][decisions[key]];
     decList.appendChild(div);
   });
+  const hobbitonDiv = document.createElement('div');
+  hobbitonDiv.className = 'dec-item';
+  hobbitonDiv.innerHTML = '<strong>12月20日：</strong>✅ Hean 一家三口去霍比特人村，其他人游奥克兰市区';
+  decList.appendChild(hobbitonDiv);
   const confirmedDiv = document.createElement('div');
   confirmedDiv.className = 'dec-item';
   confirmedDiv.innerHTML = '<strong>散伙后安排：</strong>✅ 已购机票 JQ298 — 12月31日 17:30 皇后镇→奥克兰';

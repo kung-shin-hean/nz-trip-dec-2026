@@ -13,3 +13,6 @@
 !check.py
 !.claude/
 !.claude/**
+
+# Per-machine Claude Code permissions — never publish
+.claude/settings.local.json

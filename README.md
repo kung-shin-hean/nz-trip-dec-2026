@@ -1,14 +1,14 @@
 # NZ Dec 2026 Trip Planner
 
-Three static HTML pages the family uses to plan an 8-person South Island trip
-(21–31 Dec 2026). No build step, no dependencies, no framework — open a file in a
+Three static HTML pages the family uses to plan an 8-person New Zealand trip
+(18 Dec 2026 – 4 Jan 2027; group South Island leg 21–31 Dec). No build step, no dependencies, no framework — open a file in a
 browser and it works.
 
 **Live:** https://kung-shin-hean.github.io/nz-trip-dec-2026/
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Entry point. Link cards + a "done vs outstanding" progress block. |
+| `index.html` | Entry point. Link cards, money blocks (who paid / who owes / per-adult estimate) and a "done vs outstanding" progress block. |
 | `nz_accommodation_v3.html` | Accommodation options per location, booking status, live budget total. |
 | `nz_itinerary_planner_zh.html` | Day-by-day itinerary with interactive route/activity decisions and a printable view. |
 | `check.py` | Pre-push validation. See [Before you push](#before-you-push). |
@@ -40,12 +40,14 @@ There is nothing to install and nothing to compile. Edit the HTML, refresh the b
 
 ### Accommodation page
 
-Each location (`chc` Christchurch, `tko` Tekapo, `mtc` Twizel/Mt Cook, `wka` Wanaka,
-`qtn` Queenstown) is a `.loc-block` containing option cards. A card is identified by
+Each location (`akl1` Auckland 12/18–21, `chc` Christchurch, `tko` Tekapo, `mtc`
+Twizel/Mt Cook, `wka` Wanaka, `qtn` Queenstown, `akl2` Auckland 12/31, `rot`
+Rotorua/Tokoroa, `ap3` Jetpark near Auckland airport) is a `.loc-block` containing
+option cards. Car rentals are a separate block with no option cards. A card is identified by
 its `data-loc` + `data-opt` pair, and that pair is the join key into three JS tables:
 
 ```js
-const bookedSel = {chc:4, tko:2, mtc:3, wka:3, qtn:4};  // locked-in bookings
+const bookedSel = {akl1:1, chc:4, tko:2, mtc:3, wka:3, qtn:4, akl2:1, rot:3, ap3:1};  // locked-in bookings
 const labels    = { chc:{1:'MYR 972 (Airbnb)', ...}, ... };  // budget row text
 const nums      = { chc:{1:972, ..., 4:null}, ... };         // budget arithmetic
 ```
@@ -57,29 +59,45 @@ const nums      = { chc:{1:972, ..., 4:null}, ... };         // budget arithmeti
 - User selections for unlocked locations persist in `localStorage` under
   `nz_accom_v3_sel`.
 
-Because all five locations are currently booked, every non-booked card is a
+Because all nine locations are currently booked, every non-booked card is a
 price-comparison record: its button is greyed out and relabelled at runtime.
 
 ### Itinerary page
 
-Day cards are collapsible (`toggleDay`). Four decisions — Hobbiton, the Wanaka route,
-Milford Sound day, and the post-group split — are held in a `decisions` object and
-drive `.variant-content` blocks that show or hide route-specific advice.
+Day cards are collapsible (`toggleDay`). Open decisions are held in a `decisions`
+object and drive `.variant-content` blocks that show or hide route-specific advice.
+Only the Wanaka→Queenstown route is still open. The post-group plan is fixed to
+Auckland. 12/20 is no longer a decision: it is a split day (Hean family at Hobbiton,
+everyone else in Auckland city). Removing or adding a decision means updating
+`openKeys` in `updateProgress()` and `openPrintModal()`, the header pills and the
+「共N项」 counts.
 
 **Known gotcha:** decisions are in-memory only. There is no persistence, so a refresh
 resets them to defaults. If you add persistence, mirror the accommodation page's
 `localStorage` approach.
 
-The print/share modal rebuilds the whole itinerary from a **separate** `const days`
-array inside `buildPrintItinerary()`. That array is a second copy of the schedule and
+The print/share modal and the 「📍 我们在哪」 lookup rebuild the itinerary from a
+**separate** `const days` array inside `getItineraryDays()`. That array is a second copy of the schedule and
 must be edited alongside the day cards — see below.
+
+### Index page money blocks
+
+- `#ledger` 「谁付了什么」: who advanced each booking, in RM actually paid, with
+  per-payer subtotals.
+- `#settlement` 「分摊结算」: the group's official NZD bill (posted by Kung Shin Zhou in
+  the WhatsApp group). It has the split rules, each family's share, what they advanced
+  and owe, and the latest payment progress. Copy its figures and don't recompute them.
+- `#budget-estimate` + the headline card: per-adult amount to save. The first row is
+  the bill's per-adult share and the rest are rough estimates.
+
+A new bill or payment update usually touches all three plus 「📋 进度速览」.
 
 ## The two things that break silently
 
 Neither of these produces an error. Both have shipped broken before.
 
 **1. The itinerary exists twice.** `.day-card` blocks render the page; the `const days`
-array in `buildPrintItinerary()` feeds the print modal. Commit `4e42f76` updated the
+array in `getItineraryDays()` feeds the print modal and the 我们在哪 lookup. Commit `4e42f76` updated the
 cards to move Day 4 to Wanaka and left the array saying Queenstown — the page looked
 perfect and the printout was wrong for two commits. Edit both.
 
@@ -132,13 +150,18 @@ Claude Code sessions can automate the sync — see
 ...
 ```
 
-A new file will be invisible to git until you add a `!` line for it. If a file you
+A new file will be invisible to git until you add a `!` line for it. `.claude/**` is
+allowlisted for the skill and hook, but `.claude/settings.local.json` is re-ignored.
+It is per-machine and must never be committed. If a file you
 just created isn't showing up in `git status`, this is why.
 
 ## Conventions
 
-- Prices in MYR. NZD converted at ~2.55 and shown as `NZD 670.45（≈MYR 1,710）` so the
-  original receipt stays auditable.
+- Prices in MYR, NZD shown with its conversion as `NZD 670.45（≈MYR 1,710）` so the
+  original receipt stays auditable. Older estimates use ~2.55. The group's bill and
+  settlement use NZ$1 = RM 2.277 and settle in NZD.
+- Use family names on the pages (Kung Shin Zhou, Hean 一家, Ahreezia 夫妻, 爸妈). Chat
+  nicknames like "Gege"/"Sis" are private and stay off the pages.
 - Location keys are the three-letter codes above; reuse them, don't invent new ones.
 - Styling is inline `<style>` per page with CSS custom properties at `:root`. Pages are
   mobile-first — most readers open these on a phone.
